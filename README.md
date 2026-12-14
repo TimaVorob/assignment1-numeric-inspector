@@ -118,14 +118,22 @@ While implementing the program I had difficulties with learning new syntax and t
 
 Questions and answers:
 
-1-Bases of those systems are different - the amount of symbols used to represent the numbers. Binary has only two (0, 1), decimal has ten (0-9), hexadecimal has sixteen (0-9, A, B, C, D, E, F). 
+1-Bases of those systems are different - the amount of symbols used to represent the numbers. Binary has only two (0, 1), decimal has ten (0-9), hexadecimal has sixteen (0-9, A, B, C, D, E, F).
+
 2-42 needs 6 bits to be represented in binary (2^5<42<2^6). One can subtract the largest possible bits until we get zero and mark them as 1s, those are the sixth, fourth and second bit (42-2^5*1-2^3*1-2^1*1=0) -> 101010.
 Same for hex, but with complements of 16, which can also be many in one digit (42 - 16^1*2 - A) -> 2A.
+
 3-Byte = 8 bits, word = 16 bits, doubleword = 32 bits, quadword = 64 bits.
 4-Signed integers are stored with both negative and positive sign. Zero is counted towards positive integers, so the absolute value of the smallest signed integer is bigger than the absolute value of the biggest integer by one. Unsigned integers start at zero and only the integers with positive sign are stored, so the ceiling is twice as high.
+
 5-Negative integer is represented by inverting all the bits of a positive integer and adding 1. The most significant bit is treated as a sign identificator, as a result. If it is 0, then integer >= 0, if it is 1, then integer < 0.
+
 6-x86-64 architecture shares little-endianness with it's ancestors - up to Datapoint 2200, from which the convention had started. Little-ednianness was a way to save memory on operations like casting a pointer of a bigger size memory integer to a smaller one - it would require memory offsets equal to the difference in bytes' sizes. Arithmetics usually start from the smallest byte, too, so it was a way to avoid constantly jumping to the first bit from the last one.
+
 7-A register is embedded into CPU, hence, is faster (1 clock cycle per operation), has 8 bytes of dedicated memory, and is expensive to produce. Has itself as the memory adress. A memory location lies off-CPU, slow because of it (up to hundreds of clock cycles per operation), has megabytes, gigabytes-and more-of memory, and are much cheaper relative to registers. Has a lot of memory adresses.
+
 8-Value's size must be less than that of a register. After copying a value all upper untouched bits are being padded with zeroes - up to 64th bit.
+
 9-MOV copies the values of the same size's operands, while MOVZX takes a value strictly smaller, and fills untouched upper bits with zeroes. It's strictly for registers, and takes only unsigned integers.
+
 10-Instruction pointers control the flow of the program, be it linear, or have it conditional statements and loops. General-purpose registers follow the instructions and operate the memory. Program cannot run without either of those.
