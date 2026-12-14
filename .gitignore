@@ -1,0 +1,16 @@
+# Compiled object files & NASM listings
+*.o
+*.obj
+*.lst
+
+# Linked executables (Linux & Windows)
+*.exe
+*.out
+numeric_inspector
+
+# Debug symbols & SASM temporary build files
+*.pdb
+*.ilk
+*.dbg
+*.tmp
+SASM/
