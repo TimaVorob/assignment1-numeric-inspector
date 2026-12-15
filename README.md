@@ -167,4 +167,4 @@ Same for hex, but with complements of 16, which can also be many in one digit (4
 
 9-MOV copies the values of the same size's operands, while MOVZX takes a value strictly smaller, and fills untouched upper bits with zeroes. It's strictly for registers, and takes only unsigned integers.
 
-10-Instruction pointers control the flow of the program, be it linear, or have it conditional statements and loops. General-purpose registers follow the instructions and operate the memory. Program cannot run without either of those.
+10-Instruction pointers control the flow of the program (store the next instruction's adress), be it linear, or have it conditional statements and loops. General-purpose registers follow the instructions and operate the memory. Program cannot run without either of those.
